@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алина & Азамат — Wedding</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #f8f5f1;
+      --text: #3f342d;
+      --accent: #d8b0a8;
+      --sage: #a8b29a;
+      --light: #ebe4dc;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1200px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(248,245,241,0.75);
+      border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      letter-spacing: 0.12em;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-top: 120px;
+      position: relative;
+    }
+
+    .hero-content {
+      padding-right: 80px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(72px, 8vw, 120px);
+      line-height: 0.95;
+      font-weight: 400;
+      margin-bottom: 40px;
+    }
+
+    .hero-info {
+      font-size: 17px;
+      letter-spacing: 0.08em;
+      margin-bottom: 40px;
+    }
+
+    .hero-text {
+      max-width: 360px;
+      color: rgba(63,52,45,0.7);
+    }
+
+    .hero-image {
+      position: relative;
+      height: 88vh;
+      overflow: hidden;
+      border-radius: 30px;
+    }
+
+    .hero-image img {
+      height: 100%;
+      transition: transform 8s ease;
+    }
+
+    .hero-image:hover img {
+      transform: scale(1.06);
+    }
+
+    .flower {
+      position: absolute;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+
+    .flower-1 {
+      top: 80px;
+      left: -60px;
+      width: 180px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    section {
+      padding: 120px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 56px;
+      margin-bottom: 70px;
+      font-weight: 400;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .details-card {
+      background: rgba(255,255,255,0.55);
+      padding: 60px;
+      border-radius: 28px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .detail-item {
+      margin-bottom: 34px;
+    }
+
+    .detail-item h4 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 10px;
+      color: rgba(63,52,45,0.55);
+    }
+
+    .detail-item p {
+      font-size: 22px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 34px;
+      border-radius: 100px;
+      background: var(--accent);
+      color: white;
+      margin-top: 10px;
+      transition: 0.3s ease;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+    }
+
+    .timeline-item {
+      text-align: center;
+      padding: 40px 20px;
+      background: rgba(255,255,255,0.45);
+      border-radius: 24px;
+      transition: 0.3s ease;
+    }
+
+    .timeline-item:hover {
+      transform: translateY(-6px);
+    }
+
+    .timeline-time {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      margin-bottom: 10px;
+    }
+
+    .timeline-title {
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .dresscode {
+      background: linear-gradient(to bottom, #f8f5f1, #f3eee8);
+    }
+
+    .palette {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 50px;
+      margin-bottom: 40px;
+    }
+
+    .color {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .gallery img {
+      height: 420px;
+      border-radius: 24px;
+      transition: 0.5s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .rsvp {
+      text-align: center;
+      background: white;
+      border-radius: 40px;
+      padding: 90px 40px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 40px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    input {
+      padding: 18px 24px;
+      border-radius: 100px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #faf8f5;
+      font-size: 15px;
+    }
+
+    footer {
+      padding: 80px 0 50px;
+      text-align: center;
+    }
+
+    footer h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 400;
+      margin-bottom: 12px;
+    }
+
+    footer p {
+      color: rgba(63,52,45,0.6);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes float {
+      0%,100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .hero,
+      .details-grid,
+      .timeline,
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-content {
+        padding-right: 0;
+        margin-bottom: 50px;
+      }
+
+      .hero-image {
+        height: 70vh;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .section-title {
+        font-size: 42px;
+      }
+
+      .gallery img {
+        height: 300px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="nav-links">
+      <a href="#details">Детали</a>
+      <a href="#timeline">Тайминг</a>
+    </div>
+
+    <div class="logo">A | A</div>
+
+    <div class="nav-links">
+      <a href="#dresscode">Dress Code</a>
+      <a href="#rsvp">RSVP</a>
+    </div>
+  </div>
+</header>
+
+<section class="hero container">
+  <div class="hero-content">
+    <h1>Алина <br>& Азамат</h1>
+
+    <div class="hero-info">
+      25 июля 2026 · 17:00
+    </div>
+
+    <p class="hero-text">
+      Будем счастливы разделить этот тёплый летний день вместе с вами.
+    </p>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1600&auto=format&fit=crop" alt="Wedding">
+  </div>
+</section>
+
+<section id="details">
+  <div class="container">
+    <h2 class="section-title">Детали свадьбы</h2>
+
+    <div class="details-grid">
+      <img style="border-radius: 28px; height: 650px;" src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=1600&auto=format&fit=crop" alt="">
+
+      <div class="details-card">
+        <div class="detail-item">
+          <h4>Дата</h4>
+          <p>25 июля 2026</p>
+        </div>
+
+        <div class="detail-item">
+          <h4>Время</h4>
+          <p>17:00</p>
+        </div>
+
+        <div class="detail-item">
+          <h4>Место</h4>
+          <p>Елубактамак,<br>ул. Центральная 36/2</p>
+        </div>
+
+        <a class="btn" href="#">Как добраться</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="container">
+    <h2 class="section-title">Тайминг дня</h2>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">17:00</div>
+        <div class="timeline-title">Сбор гостей</div>
+        <p>Приветственный фуршет</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">17:30</div>
+        <div class="timeline-title">Церемония</div>
+        <p>Выездная регистрация</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">18:30</div>
+        <div class="timeline-title">Ужин</div>
+        <p>Праздничный вечер</p>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-time">20:00</div>
+        <div class="timeline-title">Танцы</div>
+        <p>Музыка и веселье</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="dresscode" class="dresscode">
+  <div class="container" style="text-align:center;">
+    <h2 class="section-title">Dress Code</h2>
+
+    <p>
+      Будем рады, если вы поддержите цветовую палитру нашего праздника.
+    </p>
+
+    <div class="palette">
+      <div class="color" style="background:#f4eee7"></div>
+      <div class="color" style="background:#e6d1cb"></div>
+      <div class="color" style="background:#cbb9aa"></div>
+      <div class="color" style="background:#a8b29a"></div>
+      <div class="color" style="background:#7d6f65"></div>
+    </div>
+
+    <a class="btn" href="#">Вдохновение</a>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Наша история</h2>
+
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?q=80&w=1000&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1000&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=1000&auto=format&fit=crop" alt="">
+      <img src="https://images.unsplash.com/photo-1525258946800-98cfd641d0de?q=80&w=1000&auto=format&fit=crop" alt="">
+    </div>
+  </div>
+</section>
+
+<section id="rsvp">
+  <div class="container">
+    <div class="rsvp">
+      <h2 class="section-title" style="margin-bottom:20px;">RSVP</h2>
+
+      <p>
+        Пожалуйста, подтвердите своё присутствие до 1 июля 2026
+      </p>
+
+      <form>
+        <input type="text" placeholder="Ваше имя">
+        <input type="tel" placeholder="Телефон">
+        <input type="text" placeholder="Будете ли вы присутствовать?">
+
+        <button class="btn" style="border:none; cursor:pointer;">
+          Подтвердить присутствие
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h2>A | A</h2>
+  <p>С любовью · 2026</p>
+</footer>
+
+</body>
+</html>
